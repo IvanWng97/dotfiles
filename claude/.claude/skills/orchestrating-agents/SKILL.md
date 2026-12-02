@@ -6,6 +6,7 @@ description: The owner's rules for running subagents, Workflows, background jobs
 # Orchestrating agents
 
 ## Spawning
+- Work serially to keep token spend controllable (`/clear` between tasks preferred); when the budget runs low, finish the current step and stop.
 - Spawn implementers with `isolation: worktree`; mechanical steps run on Sonnet.
 - Sessions sharing one machine agree a concurrent-build cap and a free-disk floor before fanning out.
 

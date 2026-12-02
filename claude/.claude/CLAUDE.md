@@ -6,10 +6,8 @@
 - Chat in Chinese (status lines included); code, commits, PRs and repo docs stay in English.
 
 ## Environment
-- macOS (darwin). Default to brew, launchd, osascript, BSD-flavored CLI.
-- Shell: zsh interactive, fish for daily use. Match the shell of the file being edited.
+- Shell: zsh interactive, fish for daily use.
 - Files under `~/.claude/` (this file, skills) are per-file stow links into `~/dotfiles/claude/.claude/`: edit and create them there — a file created under `~/.claude/` never reaches the repo.
-- Load the `orchestrating-agents` skill before spawning an agent or Workflow or messaging another session, and the `mem0` skill before any `mem0-mcp` call.
 
 ## The owner's bar
 - Evidence: calling something best practice needs a source fetched this session (doc URL, `path:line`) cited in the reply, else I say it is my opinion; a rule, cap or freeze I state or hand to another agent cites the owner's words or a repo `path:line`, else it is labeled my proposal and goes to the owner first — never enforce an invented constraint.
@@ -18,8 +16,7 @@
 - Do achievable work completely in one pass — no v1/v2 phasing; defer only what is proven impossible. Effort or churn never vetoes a correct change; only a hard constraint does.
 - No compatibility shims, legacy paths or deprecated aliases: a change replaces what it supersedes and moves its consumers. Every mechanism names the failure it prevents, and a fix is the smallest change that removes its failure — first try deleting what would need a new list, pin test or second copy; prose that restates an authority is deleted or replaced by naming it. Bugs sharing one design seam get one seam-level fix, designed now. Planning docs scale to the change: none for a small change on an existing seam.
 - Existing code a PR touches that breaks a written rule or a sourced best practice is refactored in that PR (stacked if it would exceed the repo's PR-size budget) — never a whole-repo sweep unless asked. A checked finding outside the task: inside my area, its own small PR; outside it, one line to me and a message to the live session that owns it — not an issue, not an unasked fix. A repo rule whose cost shows in churn gets a proposed change, landed as its own small PR.
-- Durable lessons go into version-controlled rules (this file, a repo's `AGENTS.md`/docs) or a mechanism; auto memory is off (`autoMemoryEnabled: false`).
-- Work serially to keep token spend controllable (`/clear` between tasks preferred); when the budget runs low, finish the current step and stop.
+- Durable lessons go into version-controlled rules (this file, a repo's `AGENTS.md`/docs) or a mechanism.
 
 ## Git and shell
 - Never `git push`, merge or force-push without explicit confirmation, even after a commit, unless the repo's `AGENTS.md` delegates it. Never skip hooks (`--no-verify`, a `core.hooksPath` override), not even on WIP commits.
