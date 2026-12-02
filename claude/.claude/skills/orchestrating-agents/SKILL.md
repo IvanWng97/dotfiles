@@ -25,6 +25,5 @@ description: The owner's rules for running subagents, Workflows, background jobs
 - A design another session's work consumes or carries (a public API, a wire format, a shared rule, a cross-repo flow) is aligned by every session it touches before it is built: each argues against the owner's bar with sources, no session's call wins by role, and disagreement converges before the PR.
 
 ## Pending move to pixtuoid
-Delete each rule once its PR merges (pixtuoid `docs/CONTRIBUTING.md` "Parallel sessions"; pixtuoid/.github `org-rules.md` Git bullet).
+Delete once pixtuoid's `docs/CONTRIBUTING.md` "Parallel sessions" carries it.
 - A subagent's repo copy and its build dir go under its worktree's gitignored `target/`, except another Cargo repo's copy, which stays outside the tree (nested, Cargo's upward `[workspace]` search adopts it and every cargo command fails). A deliverable goes to the main checkout's gitignored `target/<agent>/`. A builder's last step after its push is `cargo clean` on its own worktree.
-- "queued" is reported only after the merge bot's reply says so.
