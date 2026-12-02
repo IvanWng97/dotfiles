@@ -2,7 +2,6 @@ tap "apple/apple", trusted: true
 tap "brewforge/chinese", trusted: true
 tap "brewforge/extras", trusted: true
 tap "can1357/tap"
-tap "charmbracelet/tap", trusted: true
 tap "esengine/reasonix", trusted: true
 tap "homebrew/cask"
 tap "homebrew/core"
@@ -13,10 +12,6 @@ brew "action-validator"
 brew "shellcheck"
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
-# Text-based UI library
-brew "ncurses"
-# Aquarium animation in ASCII art
-brew "asciiquarium"
 # Code searching, linting, rewriting
 brew "ast-grep"
 # Cryptography and SSL/TLS Toolkit
@@ -111,6 +106,8 @@ brew "mas"
 brew "mise"
 # Experimental optional static type checker for Python
 brew "mypy"
+# Text-based UI library
+brew "ncurses"
 # Open source, general-purpose policy engine
 brew "opa"
 # Your own personal AI assistant
@@ -127,8 +124,6 @@ brew "pixtuoid"
 brew "pkgconf"
 # Security scanner that detects vulnerabilities in build pipelines
 brew "poutine"
-# Static type checker for Python
-brew "pyright"
 # Tool for securing CI/CD workflows with version pinning
 brew "ratchet"
 # Rsync for cloud storage
@@ -153,12 +148,12 @@ brew "shfmt"
 brew "starship"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "stow"
-# Very fast implementation of tldr in Rust
-brew "tealdeer"
 # Terminal multiplexer
 brew "tmux"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
+# Your CLI home video recorder
+brew "vhs"
 # Generator for LS_COLORS with support for multiple color themes
 brew "vivid"
 # Internet file retriever
@@ -185,12 +180,8 @@ brew "zsh-autosuggestions"
 brew "zsh-completions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
-# A tool for recording terminal GIFs
-brew "charmbracelet/tap/vhs"
 # Send and read iMessage / SMS from the terminal
 brew "steipete/tap/imsg", trusted: true
-# Stand alone ad blocker
-cask "adguard"
 # Transfer files from and to an Android smartphone
 cask "android-file-transfer"
 # Cloud storage service
@@ -201,75 +192,50 @@ cask "blender"
 cask "calibre"
 # Rule based proxy base on Clash
 cask "brewforge/chinese/clashx-meta"
-# Anthropic's official Claude AI desktop app
-cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code@latest"
 # Command-line agent for Cursor
 cask "cursor-cli"
 # All-in-one toolbox for developers
 cask "devutils"
-# Voice and text chat software
-cask "discord"
-# Downloads videos from different websites
-cask "downie"
 # Download manager with a torrent client
 cask "folx"
+# Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-# Client for the Google Drive storage service
-cask "google-drive"
 # Tool for multi-language users
 cask "input-source-pro"
-# Terminal emulator as alternative to Apple's Terminal app
-cask "iterm2"
-# File archiver
-cask "keka"
 # Deep clean, analyze, and optimize app
 cask "mole-app"
 # Media player
 cask "movist-pro"
-# Converts and edits video, audio or image files
-cask "permute"
 # Quick Look generator for Markdown files
 cask "qlmarkdown"
 # Cloud storage and file management platform
 cask "quarkclouddrive"
-# HTTP client that helps testing and describing APIs
-cask "rapidapi"
 # Control your tools with a few keystrokes
 cask "raycast"
 # Sound and audio controller
 cask "soundsource"
-# Quicklook extension for source files
-cask "syntax-highlight"
-# Messaging app with a focus on speed and security
-cask "telegram"
 # VPN and WiFi proxy
 cask "thunder"
 # File transfer application
 cask "transmit"
 # Open-source code editor
 cask "visual-studio-code"
-# Video communication and virtual meeting platform
-cask "webex"
-# GPU-accelerated cross-platform terminal emulator and multiplexer
-cask "wezterm"
-# Video communication and virtual meeting platform
-cask "zoom"
 mas "Capital One Shopping", id: 1477110326
 mas "CardPointers", id: 1472875808
 mas "Craft/ Write docs, AI editing", id: 0
 mas "CrystalFetch", id: 6454431289
 mas "Endel", id: 1484348796
-mas "Infuse", id: 0
 mas "Keynote", id: 409183694
 mas "LINE", id: 539883307
 mas "Noir", id: 1592917505
-mas "Numbers", id: 361304891
 mas "Numbers", id: 409203825
+mas "Numbers", id: 361304891
 mas "Pages", id: 409201541
 mas "Pixelmator Pro", id: 1289583905
 mas "Rakuten Cash Back", id: 1451893560
