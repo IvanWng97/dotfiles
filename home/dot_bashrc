@@ -1,0 +1,2 @@
+eval "$(fzf --bash)"
+. "$HOME/.cargo/env"

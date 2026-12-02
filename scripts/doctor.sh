@@ -3,7 +3,7 @@
 # Repo health check — runs all the checks you'd want before/after a refactor.
 #
 #   1. zsh -n on every script (syntax)
-#   2. symlinks-check (every package file has a healthy $HOME symlink)
+#   2. chezmoi verify (every target matches the source state)
 #   3. Brewfile parses (brew bundle list)
 #   4. git working tree clean
 #
@@ -38,11 +38,11 @@ for f in scripts/*.sh; do
 	fi
 done
 
-info "2/4 symlinks-check"
-if "$SCRIPT_DIR/check-links.sh" >/dev/null 2>&1; then
-	ok "  all symlinks resolve"
+info "2/4 chezmoi verify"
+if chezmoi verify >/dev/null 2>&1; then
+	ok "  every target matches the source state"
 else
-	bad "  symlinks-check failed — run 'make symlinks-check' for details"
+	bad "  chezmoi verify failed — run 'chezmoi diff' for details"
 	(( ++failures ))
 fi
 

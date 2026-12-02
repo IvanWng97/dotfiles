@@ -1,26 +1,21 @@
-if status is-interactive
-    # Commands to run in interactive sessions can go here
-end
-
 # import other settings (machine-local, not tracked in dotfiles)
 test -r ~/.config/fish/private.fish; and source ~/.config/fish/private.fish
 
 # general settings
 fish_config theme choose Dracula
-fish_add_path /opt/homebrew/bin
-# after Homebrew so rustup's toolchain shadows any brew-installed rust
-fish_add_path --move ~/.cargo/bin
+# Global, so the path is rebuilt from this file on every start instead of
+# accumulating in fish_variables; rustup's toolchain shadows brew's rust.
+fish_add_path -g ~/.cargo/bin /opt/homebrew/bin
 set fish_cursor_insert line
 set fish_cursor_replace_one underscore
 # set fish_prompt_pwd_dir_length 0
 set fish_greeting
 set -x XDG_CONFIG_HOME "$HOME/.config"
-set -x EDITOR nvim
+set -gx EDITOR hx
 set -x LS_COLORS "$(vivid generate dracula)"
 bind ` accept-autosuggestion
 bind \co 'open .'
 bind -M insert ` accept-autosuggestion
-alias nv nvim
 alias lg lazygit
 
 
@@ -40,7 +35,6 @@ abbr tk "tmux kill-session -t"
 zoxide init fish | source
 
 #starship
-set -x STARSHIP_CONFIG "$HOME/.config/starship/config.toml"
 starship init fish | source
 enable_transience
 
@@ -52,6 +46,3 @@ set -x FZF_DEFAULT_OPTS --cycle --layout=reverse --border --height=90% --preview
 
 # bat
 set -x BAT_THEME Dracula
-
-# tealdeer
-set -x TEALDEER_CONFIG_DIR "$HOME/.config/tealdeer"

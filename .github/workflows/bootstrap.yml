@@ -3,27 +3,19 @@ name: bootstrap
 on:
   push:
     paths:
+      - '.chezmoiroot'
+      - 'home/**'
       - 'scripts/**'
       - 'Makefile'
-      - '*/.config/**'
-      - '*/.aria2/**'
-      - '*/.claude/**'
-      - 'bash/.bashrc'
-      - 'czrc/.czrc'
-      - 'vim/**'
-      - 'zsh/.zshrc'
+      - 'Backup/claude-settings.json'
       - '.github/workflows/bootstrap.yml'
   pull_request:
     paths:
+      - '.chezmoiroot'
+      - 'home/**'
       - 'scripts/**'
       - 'Makefile'
-      - '*/.config/**'
-      - '*/.aria2/**'
-      - '*/.claude/**'
-      - 'bash/.bashrc'
-      - 'czrc/.czrc'
-      - 'vim/**'
-      - 'zsh/.zshrc'
+      - 'Backup/claude-settings.json'
       - '.github/workflows/bootstrap.yml'
   workflow_dispatch:
 
@@ -49,27 +41,17 @@ jobs:
       - name: Run bootstrap (SKIP_INSTALL=1)
         env:
           SKIP_INSTALL: '1'
-        run: |
-          # Bootstrap clones into ~/dotfiles in normal use; here the checkout
-          # is at $GITHUB_WORKSPACE. Run it from there — paths resolve via
-          # ${0:A:h} so the repo location doesn't matter.
-          make bootstrap
+        # The checkout is the chezmoi source; the prompts get CI values.
+        run: scripts/bootstrap.sh --promptString "Git name=CI" --promptString "Git email=ci@example.invalid"
 
       - name: Verify health
         run: make doctor
 
-      - name: Inspect created symlinks
-        run: |
-          count=$(find "$HOME" -maxdepth 5 -type l -lname '*dotfiles*' 2>/dev/null | wc -l | tr -d ' ')
-          echo "Created $count symlinks pointing into the dotfiles repo:"
-          find "$HOME" -maxdepth 5 -type l -lname '*dotfiles*' 2>/dev/null | head -30 || true
+      - name: Git identity comes from the template
+        run: test "$(git config --global user.email)" = ci@example.invalid
 
       - name: Re-run bootstrap (idempotency check)
         env:
           SKIP_INSTALL: '1'
-        run: |
-          # Second run should be a no-op — no conflicts, no new files.
-          make bootstrap
-
-      - name: Final symlinks-check
-        run: make symlinks-check
+        # No prompt values: chezmoi must reuse the ones stored by the first run.
+        run: scripts/bootstrap.sh && chezmoi verify

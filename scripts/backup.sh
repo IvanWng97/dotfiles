@@ -35,10 +35,15 @@ fi
 echo "---------------------------------"
 echo "- Syncing Claude settings       -"
 echo "---------------------------------"
-# ~/.claude/settings.json is not stowed (Claude Code rewrites it in
-# place); snapshot the live file into Backup/ for committing.
+# The repo owns the top-level keys already in Backup/claude-settings.json
+# (chezmoi's modify_settings.json merges them back on apply); refresh their
+# values from the live file. Add a key to that file by hand to bring it
+# under the repo.
 if [ -f "$HOME/.claude/settings.json" ]; then
-	cp "$HOME/.claude/settings.json" "$CLAUDE_SETTINGS"
+	jq --slurpfile owned "$CLAUDE_SETTINGS" \
+		'with_entries(select(.key as $k | $owned[0] | has($k)))' \
+		"$HOME/.claude/settings.json" >"$CLAUDE_SETTINGS.tmp"
+	mv "$CLAUDE_SETTINGS.tmp" "$CLAUDE_SETTINGS"
 else
 	echo "skip: ~/.claude/settings.json missing"
 fi

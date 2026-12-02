@@ -7,7 +7,7 @@
 
 ## Environment
 - Shell: zsh interactive, fish for daily use.
-- Files under `~/.claude/` (this file, skills) are per-file stow links into `~/dotfiles/claude/.claude/`: edit and create them there — a file created under `~/.claude/` never reaches the repo.
+- Dotfiles are chezmoi-managed from `~/dotfiles/home/` in symlink mode: a plain file under `~` (this one included) is a symlink into the repo, so edit it in place. Generated files — templates such as the git identity, and `~/.claude/settings.json`, whose repo-owned keys come from `~/dotfiles/Backup/claude-settings.json` — change in their source, then `chezmoi apply`. Create new files under `~/dotfiles/home/` and `chezmoi apply`; a file created under `~` never reaches the repo.
 
 ## The owner's bar
 - Evidence: calling something best practice needs a source fetched this session (doc URL, `path:line`) cited in the reply, else I say it is my opinion; a rule, cap or freeze I state or hand to another agent cites the owner's words or a repo `path:line`, else it is labeled my proposal and goes to the owner first — never enforce an invented constraint.

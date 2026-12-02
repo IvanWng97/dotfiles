@@ -35,6 +35,8 @@ brew "cargo-nextest"
 brew "ccusage"
 # JSON Schema CLI
 brew "check-jsonschema"
+# Manage your dotfiles across multiple diverse machines, securely
+brew "chezmoi"
 # Cross-platform make
 brew "cmake"
 # Container runtimes on MacOS (and Linux) with minimal setup
@@ -123,8 +125,6 @@ brew "sccache"
 brew "shfmt"
 # Cross-shell prompt for astronauts
 brew "starship"
-# Organize software neatly under a single directory tree (e.g. /usr/local)
-brew "stow"
 # Terminal multiplexer
 brew "tmux"
 # Extremely fast Python package installer and resolver, written in Rust

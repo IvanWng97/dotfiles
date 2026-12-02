@@ -45,17 +45,6 @@
     "defaultMode": "auto"
   },
   "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/navepnow/.claude/hooks/memory-guard.sh"
-          }
-        ]
-      }
-    ],
     "PreToolUse": [
       {
         "matcher": "Bash",
@@ -157,21 +146,7 @@
       }
     }
   },
-  "effortLevel": "xhigh",
-  "modelSettings": {
-    "claude-fable-5": {
-      "effortLevel": "xhigh"
-    },
-    "claude-opus-5-5": {
-      "effortLevel": "xhigh"
-    }
-  },
-  "tui": "fullscreen",
   "autoMemoryEnabled": false,
-  "skipWorkflowUsageWarning": true,
-  "theme": "dark",
-  "verbose": false,
-  "agentPushNotifEnabled": true,
   "autoMode": {
     "soft_deny": [
       "$defaults",

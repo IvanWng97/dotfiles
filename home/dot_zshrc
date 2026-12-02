@@ -48,7 +48,6 @@ export FZF_ALT_C_OPTS='
 export BAT_THEME=Dracula
 
 ### starship settings
-export STARSHIP_CONFIG=~/.config/starship/config.toml
 eval "$(starship init zsh)"
 
 ### lazygit settings
@@ -59,14 +58,6 @@ alias ta='tmux attach -t'
 alias tn='tmux new -s'
 alias tl='tmux ls'
 alias tk='tmux kill-session -t'
-
-## tealdeer settings
-export TEALDEER_CONFIG_DIR="$HOME/.config/tealdeer"
-
-### JAVA settings
-export PATH="/opt/homebrew/opt/openjdk@11/bin:$PATH"
-export ANDROID_HOME="$HOME/Library/Android/sdk"
-export ANDROID_AVD_HOME="$HOME/.android/avd"
 
 ### CLAUDE settings
 export ENABLE_LSP_TOOL=1

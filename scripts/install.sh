@@ -5,7 +5,17 @@ SCRIPT_DIR="${0:A:h}"
 BACKUP_DIR="${SCRIPT_DIR:h}/Backup"
 BREWFILE="$BACKUP_DIR/Brewfile"
 PIPFILE="$BACKUP_DIR/requirements.txt"
-CLAUDE_SETTINGS="$BACKUP_DIR/claude-settings.json"
+
+echo "------------------------------------"
+echo "- Installing RUSTUP                -"
+echo "------------------------------------"
+# The Brewfile's cargo entries need cargo; without it brew bundle installs
+# Homebrew's rust formula instead of rustup. Shell configs already put
+# ~/.cargo/bin on PATH, hence --no-modify-path.
+if ! command -v rustup >/dev/null 2>&1; then
+	curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+fi
+source "$HOME/.cargo/env"
 
 echo "------------------------------------"
 echo "- Installing BREW bundle           -"
@@ -30,12 +40,12 @@ fi
 echo "------------------------------------"
 echo "- Installing FISH plugins          -"
 echo "------------------------------------"
-# fisher comes from the Brewfile and reads the stowed
-# ~/.config/fish/fish_plugins; `fisher update` installs everything in it.
+# fisher comes from the Brewfile and reads ~/.config/fish/fish_plugins;
+# `fisher update` installs everything in it.
 if command -v fish >/dev/null 2>&1 && [ -f "$HOME/.config/fish/fish_plugins" ]; then
 	fish -c "fisher update"
 else
-	echo "skip: fish not installed or fish_plugins not stowed"
+	echo "skip: fish not installed or fish_plugins not applied"
 fi
 
 echo "------------------------------------"
@@ -46,17 +56,3 @@ if [ ! -d "$TPM_DIR" ]; then
 	git clone https://github.com/tmux-plugins/tpm "$TPM_DIR"
 fi
 "$TPM_DIR/bin/install_plugins"
-
-echo "------------------------------------"
-echo "- Restoring Claude settings        -"
-echo "------------------------------------"
-# ~/.claude/settings.json is deliberately NOT stowed — Claude Code
-# rewrites it in place, which replaces a symlink with a real file.
-# Seed it from the backup only when absent; never clobber a live one.
-if [ ! -f "$HOME/.claude/settings.json" ] && [ -f "$CLAUDE_SETTINGS" ]; then
-	mkdir -p "$HOME/.claude"
-	cp "$CLAUDE_SETTINGS" "$HOME/.claude/settings.json"
-	echo "seeded ~/.claude/settings.json from Backup/"
-else
-	echo "skip: ~/.claude/settings.json already present"
-fi

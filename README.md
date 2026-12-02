@@ -16,7 +16,7 @@
 
 > All shell commands manage **globally installed packages** (Homebrew, npm, pipx, cargo, mas).
 
-The repo lives at `~/dotfiles/` and uses [GNU stow](https://www.gnu.org/software/stow/) to symlink each package into `$HOME` — `$HOME` itself is not a git working tree.
+The repo lives at `~/dotfiles/` and is a [chezmoi](https://www.chezmoi.io) source directory: `.chezmoiroot` points chezmoi at [`home/`](home), and the rest of the repo (scripts, `Backup/`, CI) stays out of `$HOME`.
 
 ### Fresh Mac
 
@@ -26,47 +26,27 @@ git clone https://github.com/IvanWng97/dotfiles.git ~/dotfiles
 cd ~/dotfiles && make bootstrap
 ```
 
-`make bootstrap` installs Homebrew + stow, backs up any conflicting files in `$HOME` to `~/.dotfiles-pre-stow-<timestamp>/`, stows the dotfile packages, and runs `make install`. Pass `SKIP_INSTALL=1` to skip the package install step.
+`make bootstrap` installs Homebrew and chezmoi, runs `chezmoi init --apply` (which asks once for this machine's git name and email), then `make install`. Pass `SKIP_INSTALL=1` to skip the package install step.
+
+### How the dotfiles are applied
+
+chezmoi runs in [symlink mode](https://www.chezmoi.io/user-guide/frequently-asked-questions/design/): every plain file under `home/` becomes a symlink in `$HOME`, so editing `~/.zshrc` edits the repo. Two kinds of file are generated instead, and change in their source followed by `chezmoi apply`:
+
+- **Templates** (`*.tmpl`) — machine-specific values from `~/.config/chezmoi/chezmoi.toml`, e.g. the git identity in [`home/dot_config/git/config.tmpl`](home/dot_config/git/config.tmpl). `~/.gitconfig` is left to tools such as `gh auth setup-git`.
+- **`~/.claude/settings.json`** — Claude Code rewrites it in place, so [`modify_settings.json.tmpl`](home/dot_claude/modify_settings.json.tmpl) only merges the top-level keys the repo owns (those in `Backup/claude-settings.json`) and keeps everything else Claude Code writes.
 
 ### Workflows
 
 | Command | What it does |
 | --- | --- |
-| `make bootstrap` | Fresh-machine setup: brew + stow + symlinks + `make install`. Idempotent. |
-| `make install` | Installs everything from `Backup/Brewfile` (brew bundle natively covers taps, formulas, casks, mas, vscode, cargo and npm) plus `requirements.txt`, fisher plugins from the stowed `fish_plugins`, tpm + plugins, and seeds `~/.claude/settings.json` if absent. |
-| `make install-links` | Re-run `stow` to (re)create symlinks under `$HOME`. |
-| `make uninstall-links` | Remove the symlinks (configs stay safe in `~/dotfiles/`). |
-| `make relink` | `uninstall-links` then `install-links` — useful after adding a new file to a package. |
-| `make symlinks-check` | Verify every package file has a matching, correctly-resolved symlink in `$HOME`; reports orphans too. Exits non-zero on issues. |
-| `make doctor` | Run every health check at once: zsh syntax on each script, symlinks-check, Brewfile parses, git working tree clean. |
+| `make bootstrap` | Fresh-machine setup: Homebrew + chezmoi + `chezmoi init --apply` + `make install`. Idempotent. |
+| `chezmoi apply` | Re-apply after adding a file under `home/` or changing a template. `chezmoi diff` previews it. |
+| `make install` | Installs rustup, then everything in `Backup/Brewfile` (brew bundle covers taps, formulas, casks, mas, vscode, cargo and npm), `requirements.txt`, fisher plugins from `fish_plugins`, and tpm + plugins. |
+| `make doctor` | Runs every health check: zsh syntax on each script, `chezmoi verify`, Brewfile parses, git working tree clean. |
 | `make update` | Upgrades brew/npm/pipx/cargo/mas/tmux packages and re-dumps `Backup/Brewfile` so it matches reality. |
-| `make backup` | Re-dumps `Backup/Brewfile` + `requirements.txt` and snapshots `~/.claude/settings.json` into `Backup/` for committing. |
+| `make backup` | Re-dumps `Backup/Brewfile` + `requirements.txt` and refreshes the repo-owned keys of `Backup/claude-settings.json` from the live file. |
 
-All six scripts (`bootstrap`, `install`, `update`, `backup`, `check-links`, `doctor`) live in [`scripts/`](scripts) and share a small set of helpers (strict mode, colored output, per-tool guards) — `update.sh` deliberately skips `-e` so one failing updater doesn't abort the rest.
-
-### Stow packages
-
-Each tool gets its own top-level package. All packages stow into `$HOME`; each one carries the right `.config/`, `.aria2/`, etc. structure inside it so stow puts files in the correct XDG location.
-
-```
-~/dotfiles/
-  alacritty/.config/alacritty/...
-  fish/.config/fish/...
-  helix/.config/helix/...
-  ...                              ← 13 XDG packages
-  aria2/.aria2/aria2.conf
-  claude/.claude/CLAUDE.md
-  bash/.bashrc
-  czrc/.czrc
-  vim/.vimrc  vim/.ideavimrc
-  zsh/.zshrc
-```
-
-`~/.claude/settings.json` is the one config that is **not** stowed: Claude Code rewrites it in place, which would silently replace the symlink with a real file. Instead `make backup` snapshots it to `Backup/claude-settings.json` and `make install` seeds it on a fresh machine.
-
-The Makefile auto-discovers packages (every top-level dir except `scripts/`, `Backup/`, `.github/`, `.git/`) and runs a single `stow -v -t ~ <packages...>` call. Run `make print-packages` to see the current list.
-
-Scripts under `scripts/` are written in zsh (`#!/usr/bin/env zsh`); the lint workflow runs `zsh -n` on each to catch syntax errors.
+The scripts in [`scripts/`](scripts) are zsh (`#!/usr/bin/env zsh`); the lint workflow runs `zsh -n` on each. `update.sh` deliberately skips `-e` so one failing updater doesn't abort the rest.
 
 ### Pre-commit hooks (optional)
 
@@ -81,25 +61,23 @@ pre-commit install
 
 ### Shell
 
-[Zsh](zsh/.zshrc) is the daily driver — kept lean, with eza/zoxide/fzf/bat/starship glue.
-
-[Starship](https://starship.rs) handles the prompt — see [`config.toml`](starship/.config/starship/config.toml).
+[Fish](home/dot_config/fish/config.fish) is the daily shell; [zsh](home/dot_zshrc) carries the same eza/zoxide/fzf/bat/starship setup. [Starship](https://starship.rs) handles the prompt with its default config.
 
 ### Editors
 
-[Helix](helix/.config/helix/config.toml) for quick edits; classic [Vim](vim/.vimrc) config plus [`.ideavimrc`](vim/.ideavimrc) for JetBrains IDEs.
+[Helix](home/dot_config/helix/config.toml) is `$EDITOR`; a classic [Vim](home/dot_vimrc) config covers the system `vim`.
 
 ### Multiplexer
 
-Tmux config lives in [`tmux.conf`](tmux/.config/tmux/tmux.conf). Prefix is `C-Space`; `C-h/j/k/l` navigates panes (vim-aware), `M-h/j/k/l` resizes them. [Zellij](zellij/.config/zellij/config.kdl) is configured as an alternative.
+Tmux config lives in [`tmux.conf`](home/dot_config/tmux/tmux.conf). Prefix is `C-Space`; `C-h/j/k/l` navigates panes (vim-aware), `M-h/j/k/l` resizes them. [Zellij](home/dot_config/zellij/config.kdl) and [herdr](home/dot_config/herdr/config.toml) are configured too.
 
-### Terminals
+### Terminal
 
-Configs for [Ghostty](ghostty/.config/ghostty/config), [Kitty](kitty/.config/kitty/kitty.conf), and [Alacritty](alacritty/.config/alacritty/alacritty.toml) — Ghostty is the daily driver.
+[Ghostty](home/dot_config/ghostty/config).
 
 ### Other tools
 
-[lazygit](lazygit/.config/lazygit/config.yml), [tealdeer](tealdeer/.config/tealdeer/config.toml), [lf](lf/.config/lf/lfrc), [xplr](xplr/.config/xplr/init.lua), [helix](helix/.config/helix/config.toml).
+[lazygit](home/dot_config/lazygit/config.yml), [Claude Code](home/dot_claude/CLAUDE.md) instructions and skills.
 
 ### Color scheme
 

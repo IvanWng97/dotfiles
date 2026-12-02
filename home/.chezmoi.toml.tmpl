@@ -1,0 +1,10 @@
+{{- $name := promptStringOnce . "name" "Git name" -}}
+{{- $email := promptStringOnce . "email" "Git email" -}}
+sourceDir = {{ .chezmoi.workingTree | quote }}
+# Plain files become symlinks into the repo, so edits made in place (by hand,
+# by an agent, or by a tool rewriting its own config) land in git directly.
+mode = "symlink"
+
+[data]
+    name = {{ $name | quote }}
+    email = {{ $email | quote }}

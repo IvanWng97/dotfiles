@@ -1,0 +1,6 @@
+#!/bin/sh
+# Claude Code rewrites settings.json in place, so the repo owns only the
+# top-level keys present in Backup/claude-settings.json: each replaces this
+# machine's value, and every other key (UI choices such as /model or /theme)
+# is kept as Claude Code wrote it. `make backup` refreshes those keys.
+exec /usr/bin/jq -s 'reduce .[] as $x ({}; . + $x)' - {{ joinPath .chezmoi.workingTree "Backup/claude-settings.json" | quote }}

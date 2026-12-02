@@ -3,16 +3,14 @@
 # Bootstrap a fresh macOS install:
 #   1. Verify Xcode Command Line Tools
 #   2. Install Homebrew (if missing) and ensure it's on PATH
-#   3. Install GNU stow
-#   4. Move any conflicting $HOME files aside into a timestamped backup
-#   5. Stow every package into $HOME
-#   6. Run scripts/install.sh to install brew/npm/pip/cargo/fish/tpm packages
-#      (skip with SKIP_INSTALL=1)
+#   3. Install chezmoi and apply the dotfiles; the first `chezmoi init` asks
+#      for this machine's git name and email
+#   4. Run scripts/install.sh (skip with SKIP_INSTALL=1)
 #
 # Usage:
 #   cd ~/dotfiles && make bootstrap
-#   # or directly:
-#   scripts/bootstrap.sh
+#   # arguments are passed to `chezmoi init`, e.g. for a non-interactive run:
+#   scripts/bootstrap.sh --promptString "Git name=…" --promptString "Git email=…"
 #
 # Idempotent — safe to re-run.
 
@@ -31,11 +29,6 @@ err()  { print -r -- "${RED}✗${NC} $*" >&2; }
 
 SCRIPT_DIR="${0:A:h}"
 REPO_DIR="${SCRIPT_DIR:h}"
-
-NON_PACKAGES=(scripts Backup .github .git)
-cd "$REPO_DIR"
-STOW_PACKAGES=( *(/N:t) )
-STOW_PACKAGES=( ${STOW_PACKAGES:|NON_PACKAGES} )
 
 # 1. Xcode Command Line Tools
 if xcode-select -p >/dev/null 2>&1; then
@@ -60,63 +53,22 @@ elif [[ -x /usr/local/bin/brew ]]; then
 fi
 ok "Homebrew ready ($(brew --version | head -1))"
 
-# 3. GNU stow
-if ! command -v stow >/dev/null 2>&1; then
-	info "Installing GNU stow..."
-	brew install stow
+# 3. chezmoi
+if ! command -v chezmoi >/dev/null 2>&1; then
+	info "Installing chezmoi..."
+	brew install chezmoi
 fi
-ok "stow ready ($(stow --version | head -1))"
+ok "chezmoi ready ($(chezmoi --version | cut -d, -f1))"
 
-# 4. Move any conflicting files aside
-BACKUP_DIR="$HOME/.dotfiles-pre-stow-$(date +%Y%m%d-%H%M%S)"
-conflicts=()
-conflict_rels=()
-cd "$REPO_DIR"
-for pkg in "${STOW_PACKAGES[@]}"; do
-	[[ -d $pkg ]] || continue
-	while IFS= read -r -d $'\0' file; do
-		rel="${file#$pkg/}"
-		target="$HOME/$rel"
-		if [[ -e $target && ! -L $target ]]; then
-			conflicts+=("$target")
-			conflict_rels+=("$rel")
-		fi
-	done < <(git ls-files -z -- "$pkg")
-done
+info "Applying dotfiles from $REPO_DIR"
+chezmoi init --apply --source "$REPO_DIR" "$@"
+ok "Dotfiles applied"
 
-if (( ${#conflicts} > 0 )); then
-	warn "${#conflicts} pre-existing file(s) conflict with stow targets"
-	info "Backing them up to $BACKUP_DIR"
-	mkdir -p "$BACKUP_DIR"
-	for i in {1..${#conflicts}}; do
-		dst="$BACKUP_DIR/${conflict_rels[$i]}"
-		mkdir -p "${dst:h}"
-		mv "${conflicts[$i]}" "$dst"
-	done
-	ok "Backed up ${#conflicts} file(s) to $BACKUP_DIR"
-else
-	ok "No conflicting files in \$HOME"
-fi
-
-# Stow needs these to exist as real dirs (avoids tree-folding into a single
-# symlink that the next package would then collide with).
-mkdir -p "$HOME/.config" "$HOME/.aria2" "$HOME/.claude"
-
-# 5. Stow all packages
-# --no-folding forces per-file symlinks. Without it, stow folds entire
-# package dirs into single dir-symlinks when the target dir is empty
-# (fresh-Mac case), which means any runtime write by a tool ends up
-# inside the repo. Per-file symlinks avoid that and also make the
-# symlinks-check logic uniform across machines.
-info "Stowing ${#STOW_PACKAGES} packages into \$HOME"
-stow -v --no-folding -t "$HOME" "${STOW_PACKAGES[@]}"
-ok "Symlinks created"
-
-# 6. Install packages (skippable)
+# 4. Install packages (skippable)
 if [[ ${SKIP_INSTALL:-0} == 1 ]]; then
 	warn "SKIP_INSTALL=1 — skipping scripts/install.sh"
 else
-	info "Running scripts/install.sh (brew/npm/pip/cargo/fish/tpm)"
+	info "Running scripts/install.sh (rustup/brew/pip/fish/tpm)"
 	"$SCRIPT_DIR/install.sh"
 fi
 
