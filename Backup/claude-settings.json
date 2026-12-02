@@ -37,74 +37,21 @@
       "Read(~/.ssh/**)",
       "Read(~/.aws/credentials)",
       "Read(**/.env)",
-      "Read(**/.env.local)"
+      "Read(**/.env.local)",
+      "Bash(git *--no-verify*)",
+      "Bash(git *core.hooksPath*)",
+      "Bash(git commit -n*)"
     ],
     "defaultMode": "auto"
   },
   "hooks": {
-    "Notification": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      }
-    ],
     "PostToolUse": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      },
       {
         "matcher": "Write|Edit",
         "hooks": [
           {
             "type": "command",
             "command": "/Users/navepnow/.claude/hooks/memory-guard.sh"
-          }
-        ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
           }
         ]
       }
@@ -120,15 +67,6 @@
         ]
       },
       {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      },
-      {
         "matcher": "Bash|Write|Edit",
         "hooks": [
           {
@@ -136,65 +74,9 @@
             "command": "jq -c 'if ((.tool_name==\"Bash\") and ((.tool_input.command // \"\") | test(\"git commit|gh pr create\"))) or (((.tool_name==\"Write\") or (.tool_name==\"Edit\")) and ((.tool_input.file_path // \"\") | test(\"/\\\\.github/workflows/\"))) then {hookSpecificOutput:{hookEventName:\"PreToolUse\", additionalContext:\"STOP before this commit/PR/workflow edit: (1) is this the STANDARD documented practice or an invented workaround? (2) did you FACT-CHECK it (web/docs) instead of reasoning from memory? relying on someone else internal detail IS a fact-check trigger. (3) does the correct fix already exist in an open issue/PR?\"}} else empty end'"
           }
         ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
       }
     ],
     "SessionStart": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      },
       {
         "hooks": [
           {
@@ -216,82 +98,6 @@
               }
             },
             "statusMessage": "Loading mem0 profile…"
-          }
-        ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      }
-    ],
-    "SubagentStart": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
-          }
-        ]
-      },
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pixtuoid-hook"
           }
         ]
       }
@@ -361,6 +167,7 @@
     }
   },
   "tui": "fullscreen",
+  "autoMemoryEnabled": false,
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
   "verbose": false,
@@ -397,6 +204,5 @@
       "**Org-specific CLIs**: None configured — non-standard CLIs seen (shellcheck, codewhale, codex, reasonix, openclaw, pkg, omp, claude, copilot, opencode, shfmt) appear to be personal/dev tooling, not org-specific",
       "**Routine under repo prefix**: routine file and build operations scoped to this repo's tree (`crates/`, `site/`, `integrations/raycast/`, `scripts/`, `policy/`) and its worktrees under `.claude/worktrees/`"
     ]
-  },
-  "autoMemoryEnabled": false
+  }
 }
