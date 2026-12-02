@@ -7,8 +7,9 @@ test -r ~/.config/fish/private.fish; and source ~/.config/fish/private.fish
 
 # general settings
 fish_config theme choose Dracula
-fish_add_path ~/.cargo/bin
 fish_add_path /opt/homebrew/bin
+# after Homebrew so rustup's toolchain shadows any brew-installed rust
+fish_add_path --move ~/.cargo/bin
 set fish_cursor_insert line
 set fish_cursor_replace_one underscore
 # set fish_prompt_pwd_dir_length 0

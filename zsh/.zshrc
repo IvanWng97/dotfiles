@@ -3,6 +3,8 @@ export XDG_CONFIG_HOME="$HOME/.config"
 
 ### homebrew settings
 eval "$(/opt/homebrew/bin/brew shellenv)"
+# after Homebrew so rustup's toolchain shadows any brew-installed rust
+path=("$HOME/.cargo/bin" ${path:#$HOME/.cargo/bin})
 
 ### vivid settings
 export LS_COLORS="$(vivid generate dracula)"
