@@ -1,0 +1,5 @@
+# One compile cache for every checkout and git worktree: each worktree keeps its
+# own target/, but a dependency compiled once is a cache hit everywhere else.
+# Incremental (dev) units are never cached by sccache; dependencies are.
+[build]
+rustc-wrapper = "sccache"
