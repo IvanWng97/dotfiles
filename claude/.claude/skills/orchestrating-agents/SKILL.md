@@ -11,7 +11,8 @@ description: The owner's rules for running subagents, Workflows, background jobs
 - Sessions sharing one machine agree a concurrent-build cap and a free-disk floor before fanning out.
 
 ## Shared state
-- Same-session subagents share the scratchpad: prefix file names with the agent's name. The scratchpad is wiped on restart, so nothing that must survive lives there; whatever a finished subagent left there, the lead deletes without asking the owner.
+- Same-session subagents share the scratchpad: prefix file names with the agent's name. The scratchpad is wiped on restart, so nothing that must survive lives there. A subagent's `rm` there is denied, so whatever a finished subagent left there, the lead deletes without asking the owner.
+- Claude Code removes a worktree with a clean `git status` and no new commits (code.claude.com/docs/en/worktrees), so a deliverable the lead reads after a worktree subagent ends is written outside that worktree.
 - A scratch copy of a worktree excludes `.git` (`rsync --exclude .git`): the copied gitdir pointer makes git there act on the shared repo and its stash.
 
 ## Waiting
@@ -25,5 +26,5 @@ description: The owner's rules for running subagents, Workflows, background jobs
 
 ## Pending move to pixtuoid
 Delete each rule once its PR merges (pixtuoid `docs/CONTRIBUTING.md` "Parallel sessions"; pixtuoid/.github `org-rules.md` Git bullet).
-- A subagent's repo copy and its build dir go under its worktree's gitignored `target/`, never the scratchpad (a subagent's `rm` there is denied), except another Cargo repo's copy, which goes in the scratchpad: nested in this repo's Cargo workspace, its cargo hooks fail. A worktree that ends with no tracked change is deleted, `target/` included, so a deliverable the lead reads afterwards goes to the main checkout's gitignored `target/<agent>/`, or to the scratchpad when that write is denied, and the lead moves it at once. A builder's last step after its push is `cargo clean` on its own worktree (a fold rebuilds): three disk crunches in one day came from idle build dirs.
+- A subagent's repo copy and its build dir go under its worktree's gitignored `target/`, except another Cargo repo's copy, which stays outside the tree (nested, Cargo's upward `[workspace]` search adopts it and every cargo command fails). A deliverable goes to the main checkout's gitignored `target/<agent>/`. A builder's last step after its push is `cargo clean` on its own worktree.
 - "queued" is reported only after the merge bot's reply says so.
