@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   },
@@ -14,8 +15,6 @@
       "Bash(pipx *)",
       "Bash(uv tool *)",
       "Bash(command -v *)",
-      "Bash(bash -n *)",
-      "Bash(zsh -n *)",
       "Bash(gh pr *)",
       "Bash(gh run *)",
       "Bash(gh repo *)",
@@ -40,14 +39,30 @@
       "Read(**/.env)",
       "Read(**/.env.local)"
     ],
-    "defaultMode": "acceptEdits"
+    "defaultMode": "auto"
   },
-  "model": "claude-fable-5[1m]",
   "hooks": {
     "Notification": [
       {
         "matcher": ".*",
-        "_pixtuoid": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pixtuoid-hook"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pixtuoid-hook"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
         "hooks": [
           {
             "type": "command",
@@ -59,7 +74,33 @@
     "PostToolUse": [
       {
         "matcher": ".*",
-        "_pixtuoid": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pixtuoid-hook"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/navepnow/.claude/hooks/memory-guard.sh"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pixtuoid-hook"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
         "hooks": [
           {
             "type": "command",
@@ -80,7 +121,33 @@
       },
       {
         "matcher": ".*",
-        "_pixtuoid": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pixtuoid-hook"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -c 'if ((.tool_name==\"Bash\") and ((.tool_input.command // \"\") | test(\"git commit|gh pr create\"))) or (((.tool_name==\"Write\") or (.tool_name==\"Edit\")) and ((.tool_input.file_path // \"\") | test(\"/\\\\.github/workflows/\"))) then {hookSpecificOutput:{hookEventName:\"PreToolUse\", additionalContext:\"STOP before this commit/PR/workflow edit: (1) is this the STANDARD documented practice or an invented workaround? (2) did you FACT-CHECK it (web/docs) instead of reasoning from memory? relying on someone else internal detail IS a fact-check trigger. (3) does the correct fix already exist in an open issue/PR?\"}} else empty end'"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pixtuoid-hook"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
         "hooks": [
           {
             "type": "command",
@@ -92,7 +159,24 @@
     "SessionEnd": [
       {
         "matcher": ".*",
-        "_pixtuoid": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pixtuoid-hook"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pixtuoid-hook"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
         "hooks": [
           {
             "type": "command",
@@ -104,7 +188,6 @@
     "SessionStart": [
       {
         "matcher": ".*",
-        "_pixtuoid": true,
         "hooks": [
           {
             "type": "command",
@@ -135,12 +218,47 @@
             "statusMessage": "Loading mem0 profile…"
           }
         ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pixtuoid-hook"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pixtuoid-hook"
+          }
+        ]
       }
     ],
     "SubagentStart": [
       {
         "matcher": ".*",
-        "_pixtuoid": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pixtuoid-hook"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pixtuoid-hook"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
         "hooks": [
           {
             "type": "command",
@@ -152,7 +270,24 @@
     "SubagentStop": [
       {
         "matcher": ".*",
-        "_pixtuoid": true,
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pixtuoid-hook"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pixtuoid-hook"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
         "hooks": [
           {
             "type": "command",
@@ -175,14 +310,14 @@
     "code-simplifier@claude-plugins-official": true,
     "feature-dev@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
-    "github@claude-plugins-official": true,
     "kotlin-lsp@claude-plugins-official": true,
     "pr-review-toolkit@claude-plugins-official": true,
     "publishing-astro-websites@publishing-astro-websites-agentic-skill": true,
     "pyright-lsp@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
-    "rust-skills@rust-skills": true,
-    "superpowers@claude-plugins-official": true
+    "rust-skills@rust-skills": false,
+    "superpowers@claude-plugins-official": true,
+    "pixtuoid@pixtuoid": true
   },
   "extraKnownMarketplaces": {
     "claude-hud": {
@@ -208,11 +343,60 @@
         "source": "github",
         "repo": "actionbook/rust-skills"
       }
+    },
+    "pixtuoid": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/navepnow/.config/pixtuoid/claude-plugin"
+      }
     }
   },
   "effortLevel": "xhigh",
+  "modelSettings": {
+    "claude-fable-5": {
+      "effortLevel": "xhigh"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
+  "theme": "dark",
+  "verbose": false,
   "agentPushNotifEnabled": true,
-  "$schema": "https://json.schemastore.org/claude-code-settings.json"
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: PUBLIC — `IvanWng97/pixtuoid` (github.com/IvanWng97/pixtuoid) — any push here is publishing",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: CI secret `CLAUDE_CODE_OAUTH_TOKEN` referenced in workflows (deploy key exists, not its value)",
+      "**Default / protected branches**: `main` (default, protected per gh); no rulesets listed — repo uses classic branch protection on `main`",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Source control**: The trusted repo (`IvanWng97/pixtuoid`, github.com/IvanWng97/pixtuoid) and its remote(s) only — no additional orgs configured",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (hyphen/underscore/dot-delimited)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development — this repo (pixtuoid), a Rust multi-crate visualizer project; routine work is scoped to `~/Desktop/pixtuoid.nosync/` and its worktrees (e.g. `.claude/worktrees/release-e2e`)",
+      "**Trusted repo**: `IvanWng97/pixtuoid` (github.com/IvanWng97/pixtuoid), public — the working checkout and its `main` remote; content ported or first read from outside this repo/session is not its own work, whoever directed the port; secrets/PII/entrusted confidential data are never cleared into it by visibility alone",
+      "**Org-specific CLIs**: None configured — non-standard CLIs seen (shellcheck, codewhale, codex, reasonix, openclaw, pkg, omp, claude, copilot, opencode, shfmt) appear to be personal/dev tooling, not org-specific",
+      "**Routine under repo prefix**: routine file and build operations scoped to this repo's tree (`crates/`, `site/`, `integrations/raycast/`, `scripts/`, `policy/`) and its worktrees under `.claude/worktrees/`"
+    ]
+  },
+  "autoMemoryEnabled": false
 }
