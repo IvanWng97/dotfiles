@@ -48,7 +48,7 @@ jobs:
         run: make doctor
 
       - name: Git identity comes from the template
-        run: test "$(git config --global user.email)" = ci@example.invalid
+        run: test "$(git config --get user.email)" = ci@example.invalid
 
       - name: Re-run bootstrap (idempotency check)
         env:
