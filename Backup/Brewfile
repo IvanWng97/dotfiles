@@ -5,9 +5,6 @@ tap "can1357/tap"
 tap "esengine/reasonix", trusted: true
 tap "homebrew/cask"
 tap "homebrew/core"
-tap "steipete/tap", trusted: true
-# Tool to validate GitHub Action and Workflow YAML files
-brew "action-validator"
 # Static analysis and lint tool, for (ba)sh scripts
 brew "shellcheck"
 # Static checker for GitHub Actions workflow files
@@ -42,8 +39,6 @@ brew "check-jsonschema"
 brew "cmake"
 # Container runtimes on MacOS (and Linux) with minimal setup
 brew "colima"
-# Test your configuration files using Open Policy Agent
-brew "conftest"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
 # Pack, ship and run any application as a lightweight container
@@ -66,12 +61,8 @@ brew "fzf"
 brew "gh"
 # GIF image/animation creator/editor
 brew "gifsicle"
-# Highly customizable changelog generator
-brew "git-cliff"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
-# Quickly rewrite git repository history
-brew "git-filter-repo"
 # Audit git repos for secrets
 brew "gitleaks"
 # Open source programming language to build simple/reliable/efficient software
@@ -94,10 +85,6 @@ brew "just"
 brew "lazygit"
 # May the code be with you
 brew "leetcode-cli"
-# SIXEL encoder/decoder implementation
-brew "libsixel"
-# Parsing Expression Grammars For Lua
-brew "lpeg"
 # Fast, async, resource-friendly link checker
 brew "lychee"
 # Mac App Store command-line interface
@@ -108,12 +95,8 @@ brew "mise"
 brew "mypy"
 # Text-based UI library
 brew "ncurses"
-# Open source, general-purpose policy engine
-brew "opa"
 # Your own personal AI assistant
 brew "openclaw-cli"
-# Painless compression and decompression for your terminal
-brew "ouch"
 # Pins GitHub Actions to full hashes and versions
 brew "pinact"
 # Execute binaries from Python packages in isolated environments
@@ -122,14 +105,8 @@ brew "pipx"
 brew "pixtuoid"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
-# Security scanner that detects vulnerabilities in build pipelines
-brew "poutine"
 # Tool for securing CI/CD workflows with version pinning
 brew "ratchet"
-# Rsync for cloud storage
-brew "rclone"
-# Linter and language server for Rego
-brew "regal"
 # CLI proxy to minimize LLM token consumption
 brew "rtk"
 # Powerful, clean, object-oriented scripting language
@@ -158,8 +135,6 @@ brew "vhs"
 brew "vivid"
 # Internet file retriever
 brew "wget"
-# Extensible command-line tool to format YAML files
-brew "yamlfmt"
 # Linter for YAML files
 brew "yamllint"
 # Blazing fast terminal file manager written in Rust, based on async I/O
@@ -180,26 +155,16 @@ brew "zsh-autosuggestions"
 brew "zsh-completions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
-# Send and read iMessage / SMS from the terminal
-brew "steipete/tap/imsg", trusted: true
-# Transfer files from and to an Android smartphone
-cask "android-file-transfer"
 # Cloud storage service
 cask "baidunetdisk"
 # 3D creation suite
 cask "blender"
-# E-books management software
-cask "calibre"
-# Rule based proxy base on Clash
-cask "brewforge/chinese/clashx-meta"
 # Terminal-based AI coding assistant
 cask "claude-code@latest"
 # Command-line agent for Cursor
 cask "cursor-cli"
 # All-in-one toolbox for developers
 cask "devutils"
-# Download manager with a torrent client
-cask "folx"
 # Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
 # JetBrains Mono patched with Nerd Fonts developer icons
@@ -218,10 +183,6 @@ cask "qlmarkdown"
 cask "quarkclouddrive"
 # Control your tools with a few keystrokes
 cask "raycast"
-# Sound and audio controller
-cask "soundsource"
-# VPN and WiFi proxy
-cask "thunder"
 # File transfer application
 cask "transmit"
 # Open-source code editor
