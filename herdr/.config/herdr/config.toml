@@ -1,0 +1,49 @@
+# herdr config — keybindings ported from tmux/.config/tmux/tmux.conf.
+# Full defaults: `herdr --default-config`; validate: `herdr config check`;
+# apply live: `herdr server reload-config`.
+
+[theme]
+name = "dracula"                      # tmux: @plugin dracula/tmux
+
+[keys]
+prefix = "ctrl+space"                 # tmux: set prefix C-Space
+
+# tmux: bind v split-window -h (side by side) / bind h split-window -v (stacked)
+split_vertical = "prefix+v"
+split_horizontal = "prefix+h"
+
+# tmux: bind -n C-h/j/k/l select-pane (no vim passthrough in herdr)
+focus_pane_left = "ctrl+h"
+focus_pane_down = "ctrl+j"
+focus_pane_up = "ctrl+k"
+focus_pane_right = "ctrl+l"
+
+# tmux: bind -n M-h/j/k/l resize-pane (needs ghostty macos-option-as-alt)
+resize_pane_left = "alt+h"
+resize_pane_down = "alt+j"
+resize_pane_up = "alt+k"
+resize_pane_right = "alt+l"
+
+# tmux: bind -n C-n / C-b select-window +1 / -1
+next_tab = "ctrl+n"
+previous_tab = "ctrl+b"
+
+# tmux: bind r source-file (swapped with herdr's default resize_mode = prefix+r)
+reload_config = "prefix+r"
+resize_mode = "prefix+shift+r"
+
+# tmux: bind / copy-mode (press / again inside copy mode to search)
+copy_mode = ["prefix+[", "prefix+/"]
+
+# freed prefix+o for the open-cwd command below
+open_notification_target = "prefix+shift+o"
+
+# tmux: bind o run-shell "open #{pane_current_path}"
+[[keys.command]]
+key = "prefix+o"
+type = "shell"
+command = 'open "${HERDR_ACTIVE_PANE_CWD:-.}"'
+description = "open cwd in Finder"
+
+[ui]
+agent_panel_sort = "spaces"
