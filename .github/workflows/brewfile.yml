@@ -9,6 +9,10 @@ on:
     paths:
       - 'Backup/Brewfile'
       - '.github/workflows/brewfile.yml'
+  schedule:
+    # Upstream renames and removals break a fresh-Mac `make install`
+    # without any change to the Brewfile.
+    - cron: '0 6 * * 1'
   workflow_dispatch:
 
 concurrency:
@@ -16,55 +20,74 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  bundle-install:
+  # Every entry must still resolve to a package a fresh Mac can install.
+  # Installing them all outran the 30-minute job limit, so this checks
+  # names, not downloads. mas and vscode entries are not checked: App Store
+  # availability is per-region and the VS Code Marketplace has no
+  # documented lookup API.
+  resolve:
     runs-on: macos-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-
-      - name: Show brew & Brewfile info
-        run: |
-          brew --version
-          echo "---"
-          wc -l Backup/Brewfile
-          echo "---"
-          head -20 Backup/Brewfile
-
-      - name: Cache Homebrew downloads
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/Library/Caches/Homebrew/downloads
-            ~/Library/Caches/Homebrew/Cask
-          key: ${{ runner.os }}-brew-${{ hashFiles('Backup/Brewfile') }}
-          restore-keys: |
-            ${{ runner.os }}-brew-
 
       - name: brew update (refresh catalog)
         run: brew update --quiet
 
-      - name: Trust Brewfile taps
+      - name: Trust and tap Brewfile taps
         run: |
-          set -e
+          set -euo pipefail
           # The runner pre-taps aws/tap and hashicorp/tap. Under the
           # runner's HOMEBREW_REQUIRE_TAP_TRUST their formulas shadow
           # Brewfile cask names (e.g. `copilot-cli` resolves to the
           # untrusted aws/tap/copilot-cli formula instead of the
-          # homebrew/cask app) and abort the whole install. Drop them.
+          # homebrew/cask app). Drop them.
           brew untap aws/tap hashicorp/tap 2>/dev/null || true
-          # Trust every third-party tap the Brewfile references so
-          # tap-trust enforcement doesn't refuse their entries.
-          grep '^tap "' Backup/Brewfile | cut -d'"' -f2 | grep -v '^homebrew/' |
-            xargs -n1 brew trust --tap
+          while read -r t; do
+            brew trust --tap "$t"
+            brew tap "$t"
+          done < <(sed -nE 's/^tap "([^"]+)".*/\1/p' Backup/Brewfile | grep -v '^homebrew/')
 
-      - name: brew bundle install
+      - name: Formulae and casks resolve
         run: |
-          set -e
-          # Strip mas entries — the runner isn't signed into App Store
-          if grep -q '^mas ' Backup/Brewfile; then
-            grep -v '^mas ' Backup/Brewfile > /tmp/Brewfile-ci
-            echo "Stripped $(grep -c '^mas ' Backup/Brewfile) mas entries"
-          else
-            cp Backup/Brewfile /tmp/Brewfile-ci
-          fi
-          brew bundle install --no-upgrade --file=/tmp/Brewfile-ci
+          set -uo pipefail
+          # brew info stops at the first unknown name, so on failure
+          # re-check one name at a time to report every missing entry.
+          check() {
+            local kind=$1; shift
+            brew info --json=v2 "--$kind" "$@" > /dev/null 2>&1 && return 0
+            local name missing=0
+            for name in "$@"; do
+              brew info --json=v2 "--$kind" "$name" > /dev/null 2>&1 ||
+                { echo "::error::$kind not found: $name"; missing=1; }
+            done
+            return "$missing"
+          }
+          read -ra formulae <<< "$(sed -nE 's/^brew "([^"]+)".*/\1/p' Backup/Brewfile | tr '\n' ' ')"
+          read -ra casks <<< "$(sed -nE 's/^cask "([^"]+)".*/\1/p' Backup/Brewfile | tr '\n' ' ')"
+          status=0
+          check formula "${formulae[@]}" || status=1
+          check cask "${casks[@]}" || status=1
+          exit "$status"
+
+      - name: Crates, npm and PyPI packages resolve
+        env:
+          # crates.io requires a User-Agent that identifies the client.
+          UA: dotfiles-brewfile-check (https://github.com/IvanWng97/dotfiles)
+        run: |
+          set -uo pipefail
+          status=0
+          while read -r c; do
+            curl -fsS -o /dev/null -A "$UA" "https://crates.io/api/v1/crates/$c" ||
+              { echo "::error::crate not found: $c"; status=1; }
+            sleep 1 # crates.io allows one request per second
+          done < <(sed -nE 's/^cargo "([^"]+)".*/\1/p' Backup/Brewfile)
+          while read -r p; do
+            npm view "$p" name > /dev/null 2>&1 < /dev/null ||
+              { echo "::error::npm package not found: $p"; status=1; }
+          done < <(sed -nE 's/^npm "([^"]+)".*/\1/p' Backup/Brewfile)
+          while read -r p; do
+            curl -fsS -o /dev/null "https://pypi.org/pypi/$p/json" ||
+              { echo "::error::PyPI package not found: $p"; status=1; }
+          done < <(sed -nE 's/^uv "([^"]+)".*/\1/p' Backup/Brewfile)
+          exit "$status"
