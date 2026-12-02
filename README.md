@@ -55,7 +55,7 @@ Each tool gets its own top-level package. All packages stow into `$HOME`; each o
   helix/.config/helix/...
   ...                              ← 13 XDG packages
   aria2/.aria2/aria2.conf
-  claude/.claude/CLAUDE.md  claude/.claude/RTK.md
+  claude/.claude/CLAUDE.md
   bash/.bashrc
   czrc/.czrc
   vim/.vimrc  vim/.ideavimrc
