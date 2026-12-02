@@ -1,12 +1,14 @@
 tap "apple/apple", trusted: true
 tap "brewforge/chinese", trusted: true
 tap "brewforge/extras", trusted: true
+tap "can1357/tap"
 tap "charmbracelet/tap", trusted: true
 tap "esengine/reasonix", trusted: true
 tap "homebrew/cask"
 tap "homebrew/core"
-tap "ivanwng97/pixtuoid", trusted: true
 tap "steipete/tap", trusted: true
+# Tool to validate GitHub Action and Workflow YAML files
+brew "action-validator"
 # Static analysis and lint tool, for (ba)sh scripts
 brew "shellcheck"
 # Static checker for GitHub Actions workflow files
@@ -15,6 +17,8 @@ brew "actionlint"
 brew "ncurses"
 # Aquarium animation in ASCII art
 brew "asciiquarium"
+# Code searching, linting, rewriting
+brew "ast-grep"
 # Cryptography and SSL/TLS Toolkit
 brew "openssl@3"
 # Clone of cat(1) with syntax highlighting and Git integration
@@ -23,12 +27,28 @@ brew "bat"
 brew "binaryen"
 # Yet another cross-platform graphical process/system monitor
 brew "bottom"
+# Cargo plugin for linting your dependencies
+brew "cargo-deny"
+# Utility for managing cargo dependencies from the command-line
+brew "cargo-edit"
+# Cargo subcommand to provide options for testing and continuous integration
+brew "cargo-hack"
+# Snapshot testing CLI for Rust
+brew "cargo-insta"
+# Cargo subcommand to easily use LLVM source-based code coverage
+brew "cargo-llvm-cov"
 # Next-generation test runner for Rust
 brew "cargo-nextest"
 # CLI tool for analyzing Claude Code usage from local JSONL files
 brew "ccusage"
+# JSON Schema CLI
+brew "check-jsonschema"
 # Cross-platform make
 brew "cmake"
+# Container runtimes on MacOS (and Linux) with minimal setup
+brew "colima"
+# Test your configuration files using Open Policy Agent
+brew "conftest"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
 # Pack, ship and run any application as a lightweight container
@@ -55,10 +75,20 @@ brew "gifsicle"
 brew "git-cliff"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
+# Quickly rewrite git repository history
+brew "git-filter-repo"
+# Audit git repos for secrets
+brew "gitleaks"
 # Open source programming language to build simple/reliable/efficient software
 brew "go"
 # Post-modern modal text editor
 brew "helix"
+# Agent multiplexer that lives in your terminal
+brew "herdr"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
 # Self-improving AI agent that creates skills from experience
 brew "hermes-agent"
 # Tools and libraries to manipulate images in select formats
@@ -69,46 +99,54 @@ brew "just"
 brew "lazygit"
 # May the code be with you
 brew "leetcode-cli"
-# Next-gen compiler infrastructure
-brew "llvm"
+# SIXEL encoder/decoder implementation
+brew "libsixel"
 # Parsing Expression Grammars For Lua
 brew "lpeg"
 # Fast, async, resource-friendly link checker
 brew "lychee"
 # Mac App Store command-line interface
 brew "mas"
+# Polyglot runtime manager (asdf rust clone)
+brew "mise"
 # Experimental optional static type checker for Python
 brew "mypy"
-# Open-source, cross-platform JavaScript runtime environment
-brew "node"
+# Open source, general-purpose policy engine
+brew "opa"
 # Your own personal AI assistant
 brew "openclaw-cli"
-# Search tool like grep and The Silver Searcher
-brew "ripgrep"
-# AI coding agent, built for the terminal
-brew "opencode"
-# Development kit for the Java programming language
-brew "openjdk"
 # Painless compression and decompression for your terminal
 brew "ouch"
+# Pins GitHub Actions to full hashes and versions
+brew "pinact"
 # Execute binaries from Python packages in isolated environments
 brew "pipx"
+# Terminal pixel-art office for AI coding agents
+brew "pixtuoid"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
+# Security scanner that detects vulnerabilities in build pipelines
+brew "poutine"
 # Static type checker for Python
 brew "pyright"
+# Tool for securing CI/CD workflows with version pinning
+brew "ratchet"
 # Rsync for cloud storage
 brew "rclone"
+# Linter and language server for Rego
+brew "regal"
 # CLI proxy to minimize LLM token consumption
 brew "rtk"
 # Powerful, clean, object-oriented scripting language
-brew "ruby", link: false
+brew "ruby"
 # Extremely fast Python linter, written in Rust
 brew "ruff"
-# Safe, concurrent, practical language
-brew "rust"
 # Experimental Rust compiler front-end for IDEs
 brew "rust-analyzer"
+# CLI sampling profiler
+brew "samply"
+# Used as a compiler wrapper and avoids compilation when possible
+brew "sccache"
 # Autoformat shell script source code
 brew "shfmt"
 # Cross-shell prompt for astronauts
@@ -119,16 +157,26 @@ brew "stow"
 brew "tealdeer"
 # Terminal multiplexer
 brew "tmux"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
 # Generator for LS_COLORS with support for multiple color themes
 brew "vivid"
 # Internet file retriever
 brew "wget"
+# Extensible command-line tool to format YAML files
+brew "yamlfmt"
+# Linter for YAML files
+brew "yamllint"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "yazi"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
 brew "yq"
+# Feature-rich command-line audio/video downloader
+brew "yt-dlp"
 # Pluggable terminal workspace, with terminal multiplexer as the base feature
 brew "zellij"
+# Find security issues in GitHub Actions setups
+brew "zizmor"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # Fish-like fast/unobtrusive autosuggestions for zsh
@@ -139,20 +187,16 @@ brew "zsh-completions"
 brew "zsh-syntax-highlighting"
 # A tool for recording terminal GIFs
 brew "charmbracelet/tap/vhs"
-# Terminal pixel-art office for AI coding agents
-brew "ivanwng97/pixtuoid/pixtuoid", trusted: true
 # Send and read iMessage / SMS from the terminal
 brew "steipete/tap/imsg", trusted: true
 # Stand alone ad blocker
 cask "adguard"
 # Transfer files from and to an Android smartphone
 cask "android-file-transfer"
-# Agent orchestration platform
-cask "antigravity"
-# Terminal interface for Antigravity agents
-cask "antigravity-cli"
 # Cloud storage service
 cask "baidunetdisk"
+# 3D creation suite
+cask "blender"
 # E-books management software
 cask "calibre"
 # Rule based proxy base on Clash
@@ -161,10 +205,8 @@ cask "brewforge/chinese/clashx-meta"
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code@latest"
-# OpenAI's coding agent that runs in your terminal
-cask "codex"
-# Brings the power of Copilot coding agent directly to your terminal
-cask "copilot-cli"
+# Command-line agent for Cursor
+cask "cursor-cli"
 # All-in-one toolbox for developers
 cask "devutils"
 # Voice and text chat software
@@ -176,31 +218,29 @@ cask "folx"
 cask "font-jetbrains-mono"
 cask "font-jetbrains-mono-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
-cask "ghostty@tip"
-# Web browser
-cask "google-chrome"
+cask "ghostty"
 # Client for the Google Drive storage service
 cask "google-drive"
 # Tool for multi-language users
 cask "input-source-pro"
+# Terminal emulator as alternative to Apple's Terminal app
+cask "iterm2"
 # File archiver
 cask "keka"
+# Deep clean, analyze, and optimize app
+cask "mole-app"
 # Media player
 cask "movist-pro"
 # Converts and edits video, audio or image files
 cask "permute"
 # Quick Look generator for Markdown files
 cask "qlmarkdown"
-# 电脑高效拍档，一键存爽快看
-cask "brewforge/chinese/quarkclouddrive"
+# Cloud storage and file management platform
+cask "quarkclouddrive"
 # HTTP client that helps testing and describing APIs
 cask "rapidapi"
 # Control your tools with a few keystrokes
 cask "raycast"
-# Cache-first DeepSeek coding agent for the terminal.
-cask "esengine/reasonix/reasonix", trusted: true
-# Team communication and collaboration software
-cask "slack"
 # Sound and audio controller
 cask "soundsource"
 # Quicklook extension for source files
@@ -209,21 +249,20 @@ cask "syntax-highlight"
 cask "telegram"
 # VPN and WiFi proxy
 cask "thunder"
-# Web browser focusing on security
-cask "tor-browser"
 # File transfer application
 cask "transmit"
 # Open-source code editor
 cask "visual-studio-code"
 # Video communication and virtual meeting platform
 cask "webex"
-# Free messaging and calling application
-cask "wechat"
+# GPU-accelerated cross-platform terminal emulator and multiplexer
+cask "wezterm"
 # Video communication and virtual meeting platform
 cask "zoom"
 mas "Capital One Shopping", id: 1477110326
 mas "CardPointers", id: 1472875808
 mas "Craft/ Write docs, AI editing", id: 0
+mas "CrystalFetch", id: 6454431289
 mas "Endel", id: 1484348796
 mas "Infuse", id: 0
 mas "Keynote", id: 409183694
@@ -237,6 +276,7 @@ mas "Rakuten Cash Back", id: 1451893560
 mas "Reeder", id: 1529448980
 mas "Tampermonkey", id: 6738342400
 mas "TestFlight", id: 899247664
+mas "Xcode", id: 497799835
 vscode "aaron-bond.better-comments"
 vscode "alefragnani.project-manager"
 vscode "anthropic.claude-code"
@@ -298,18 +338,22 @@ vscode "vscjava.vscode-maven"
 vscode "vscode-icons-team.vscode-icons"
 vscode "vscodevim.vim"
 vscode "yzhang.markdown-all-in-one"
-cargo "cargo-deny"
-cargo "cargo-edit"
-cargo "cargo-hack"
-cargo "cargo-insta"
+cargo "cargo-about"
+cargo "cargo-codspeed"
+cargo "cargo-deb"
+cargo "cargo-dist"
 cargo "cargo-llvm-cov"
 cargo "cargo-machete"
 cargo "cargo-mutants"
 cargo "cargo-outdated"
+cargo "cargo-public-api"
 cargo "cargo-semver-checks"
 cargo "lifecycler"
-cargo "pixtuoid-hook"
+cargo "twiggy"
 cargo "wasm-bindgen-cli"
+uv "modal"
+npm "@deepseek-ai/dsh"
+npm "@xai-official/grok"
 npm "codewhale"
 npm "corepack"
 npm "neovim"
