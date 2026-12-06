@@ -57,13 +57,6 @@ else
     print_skip "Brew" "brew"
 fi
 
-if command -v npm >/dev/null 2>&1; then
-    println "Updating NPM Packages"
-    track "NPM" npm update --location=global
-else
-    print_skip "NPM" "npm"
-fi
-
 if command -v pipx >/dev/null 2>&1; then
     println "Updating Pipx Packages"
     track "Pipx" pipx upgrade-all --include-injected

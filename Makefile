@@ -12,7 +12,7 @@ bootstrap:  ## Fresh-machine setup: brew + chezmoi init --apply + make install
 	@echo
 	@$(DOT_SCRIPTS)/bootstrap.sh
 
-update:  ## Upgrade brew/npm/pipx/cargo/mas packages and refresh Brewfile
+update:  ## Upgrade brew/pipx/cargo/mas packages and refresh Brewfile
 	@echo "~>> [[ Updating ]] <<~"
 	@echo
 	@$(DOT_SCRIPTS)/update.sh

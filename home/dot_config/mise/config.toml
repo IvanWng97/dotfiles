@@ -1,0 +1,7 @@
+[settings]
+# Keep mise's shims off PATH: tools resolve only in directories whose mise
+# config activates them. With shims on PATH, an inactive tool's shim either
+# falls through to another copy (brew's npm) or errors (uv), which broke
+# `brew bundle` and `npm update -g` outside projects.
+# https://mise.jdx.dev/configuration/settings.html#activate_shims
+activate_shims = false
