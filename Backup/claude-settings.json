@@ -111,8 +111,7 @@
     "pyright-lsp@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "rust-skills@rust-skills": false,
-    "superpowers@claude-plugins-official": true,
-    "pixtuoid@pixtuoid": true
+    "superpowers@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "claude-hud": {
@@ -138,12 +137,6 @@
         "source": "github",
         "repo": "actionbook/rust-skills"
       }
-    },
-    "pixtuoid": {
-      "source": {
-        "source": "directory",
-        "path": "/Users/navepnow/.config/pixtuoid/claude-plugin"
-      }
     }
   },
   "autoMemoryEnabled": false,
@@ -157,13 +150,13 @@
       "### Org-wide",
       "**Organization**: None configured",
       "**Cloud provider(s)**: None configured",
-      "**Repository visibility**: PUBLIC — `IvanWng97/pixtuoid` (github.com/IvanWng97/pixtuoid) — any push here is publishing",
+      "**Repository visibility**: PUBLIC — `pixtuoid/pixtuoid` (github.com/pixtuoid/pixtuoid) — any push here is publishing",
       "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
       "**Secrets management**: CI secret `CLAUDE_CODE_OAUTH_TOKEN` referenced in workflows (deploy key exists, not its value)",
       "**Default / protected branches**: `main` (default, protected per gh); no rulesets listed — repo uses classic branch protection on `main`",
       "**CI/CD deploy targets**: None configured",
       "**Network posture**: None configured",
-      "**Source control**: The trusted repo (`IvanWng97/pixtuoid`, github.com/IvanWng97/pixtuoid) and its remote(s) only — no additional orgs configured",
+      "**Source control**: The trusted repo (`pixtuoid/pixtuoid`, github.com/pixtuoid/pixtuoid) and its remote(s) only — no additional orgs configured",
       "**Trusted internal domains**: None configured",
       "**Trusted cloud buckets**: None configured",
       "**Key internal services**: None configured",
@@ -174,8 +167,8 @@
       "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
       "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
       "### User-specific",
-      "**Primary use of Claude Code**: software development — this repo (pixtuoid), a Rust multi-crate visualizer project; routine work is scoped to `~/Desktop/pixtuoid.nosync/` and its worktrees (e.g. `.claude/worktrees/release-e2e`)",
-      "**Trusted repo**: `IvanWng97/pixtuoid` (github.com/IvanWng97/pixtuoid), public — the working checkout and its `main` remote; content ported or first read from outside this repo/session is not its own work, whoever directed the port; secrets/PII/entrusted confidential data are never cleared into it by visibility alone",
+      "**Primary use of Claude Code**: software development — this repo (pixtuoid), a Rust multi-crate visualizer project; routine work is scoped to `~/Developer/pixtuoid/pixtuoid/` and its worktrees (e.g. `.claude/worktrees/release-e2e`)",
+      "**Trusted repo**: `pixtuoid/pixtuoid` (github.com/pixtuoid/pixtuoid), public — the working checkout and its `main` remote; content ported or first read from outside this repo/session is not its own work, whoever directed the port; secrets/PII/entrusted confidential data are never cleared into it by visibility alone",
       "**Org-specific CLIs**: None configured — non-standard CLIs seen (shellcheck, codewhale, codex, reasonix, openclaw, pkg, omp, claude, copilot, opencode, shfmt) appear to be personal/dev tooling, not org-specific",
       "**Routine under repo prefix**: routine file and build operations scoped to this repo's tree (`crates/`, `site/`, `integrations/raycast/`, `scripts/`, `policy/`) and its worktrees under `.claude/worktrees/`"
     ]
