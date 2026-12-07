@@ -43,7 +43,7 @@ chezmoi runs in [symlink mode](https://www.chezmoi.io/user-guide/frequently-aske
 | `chezmoi apply` | Re-apply after adding a file under `home/` or changing a template. `chezmoi diff` previews it. |
 | `make install` | Installs rustup, then everything in `Backup/Brewfile` (brew bundle covers taps, formulas, casks, mas, vscode, cargo and npm), `requirements.txt`, fisher plugins from `fish_plugins`, and tpm + plugins. |
 | `make doctor` | Runs every health check: zsh syntax on each script, `chezmoi verify`, Brewfile parses, git working tree clean. |
-| `make update` | Upgrades brew/pipx/cargo/mas/tmux packages (brew upgrades node and its bundled npm) and re-dumps `Backup/Brewfile` so it matches reality. |
+| `make update` | Upgrades brew/pipx/mas/tmux packages and re-dumps `Backup/Brewfile` so it matches reality. |
 | `make backup` | Re-dumps `Backup/Brewfile` + `requirements.txt` and refreshes the repo-owned keys of `Backup/claude-settings.json` from the live file. |
 
 The scripts in [`scripts/`](scripts) are zsh (`#!/usr/bin/env zsh`); the lint workflow runs `zsh -n` on each. `update.sh` deliberately skips `-e` so one failing updater doesn't abort the rest.

@@ -64,18 +64,6 @@ else
     print_skip "Pipx" "pipx"
 fi
 
-if command -v cargo >/dev/null 2>&1; then
-    println "Updating Rust Packages"
-    crates=( ${(f)"$(cargo install --list | grep -E '^[a-z0-9_-]+ v[0-9.]+:$' | cut -f1 -d' ')"} )
-    if (( ${#crates[@]} > 0 )); then
-        track "Rust" cargo install "${crates[@]}"
-    else
-        SUCCEEDED+=("Rust")
-    fi
-else
-    print_skip "Rust" "cargo"
-fi
-
 if command -v fish >/dev/null 2>&1; then
     println "Updating Fish Packages"
     track "Fish" fish -c "fisher update"
