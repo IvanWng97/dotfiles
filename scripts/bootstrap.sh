@@ -68,7 +68,7 @@ ok "Dotfiles applied"
 if [[ ${SKIP_INSTALL:-0} == 1 ]]; then
 	warn "SKIP_INSTALL=1 — skipping scripts/install.sh"
 else
-	info "Running scripts/install.sh (rustup/brew/pip/fish/tpm)"
+	info "Running scripts/install.sh (rustup/brew/fish/tpm)"
 	"$SCRIPT_DIR/install.sh"
 fi
 

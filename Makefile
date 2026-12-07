@@ -12,7 +12,7 @@ bootstrap:  ## Fresh-machine setup: brew + chezmoi init --apply + make install
 	@echo
 	@$(DOT_SCRIPTS)/bootstrap.sh
 
-update:  ## Upgrade brew/pipx/mas packages and refresh Brewfile
+update:  ## Upgrade brew/mas/fish/tmux packages and refresh Brewfile
 	@echo "~>> [[ Updating ]] <<~"
 	@echo
 	@$(DOT_SCRIPTS)/update.sh
@@ -22,7 +22,7 @@ backup:  ## Re-dump package lists and repo-owned Claude settings into Backup/
 	@echo
 	@$(DOT_SCRIPTS)/backup.sh
 
-install:  ## Install all packages from Backup/ (rustup/brew/pip/fish/tpm)
+install:  ## Install all packages from Backup/ (rustup/brew/fish/tpm)
 	@echo "~>> [[ Installing ]] <<~"
 	@echo
 	@$(DOT_SCRIPTS)/install.sh

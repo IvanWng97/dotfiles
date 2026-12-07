@@ -57,13 +57,6 @@ else
     print_skip "Brew" "brew"
 fi
 
-if command -v pipx >/dev/null 2>&1; then
-    println "Updating Pipx Packages"
-    track "Pipx" pipx upgrade-all --include-injected
-else
-    print_skip "Pipx" "pipx"
-fi
-
 if command -v fish >/dev/null 2>&1; then
     println "Updating Fish Packages"
     track "Fish" fish -c "fisher update"

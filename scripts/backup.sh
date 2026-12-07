@@ -4,7 +4,6 @@ set -euo pipefail
 SCRIPT_DIR="${0:A:h}"
 BACKUP_DIR="${SCRIPT_DIR:h}/Backup"
 BREWFILE="$BACKUP_DIR/Brewfile"
-PIPFILE="$BACKUP_DIR/requirements.txt"
 CLAUDE_SETTINGS="$BACKUP_DIR/claude-settings.json"
 
 mkdir -p "$BACKUP_DIR"
@@ -15,21 +14,11 @@ mkdir -p "$BACKUP_DIR"
 echo "---------------------------------"
 echo "- Dumping BREW bundle           -"
 echo "---------------------------------"
-# Covers taps, formulas, casks, mas, vscode extensions, cargo and npm
-# packages in one manifest.
+# Covers taps, formulas, casks, mas and vscode extensions in one manifest.
 if command -v brew >/dev/null 2>&1; then
 	brew bundle dump --force --file="$BREWFILE"
 else
 	echo "skip: brew not installed"
-fi
-
-echo "---------------------------------"
-echo "- Dumping PIP packages          -"
-echo "---------------------------------"
-if command -v pip3 >/dev/null 2>&1; then
-	pip3 freeze >"$PIPFILE"
-else
-	echo "skip: pip3 not installed"
 fi
 
 echo "---------------------------------"

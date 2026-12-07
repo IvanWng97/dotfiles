@@ -4,7 +4,6 @@ set -euo pipefail
 SCRIPT_DIR="${0:A:h}"
 BACKUP_DIR="${SCRIPT_DIR:h}/Backup"
 BREWFILE="$BACKUP_DIR/Brewfile"
-PIPFILE="$BACKUP_DIR/requirements.txt"
 
 echo "------------------------------------"
 echo "- Installing RUSTUP                -"
@@ -26,15 +25,6 @@ if command -v brew >/dev/null 2>&1 && [ -f "$BREWFILE" ]; then
 	brew bundle install --file="$BREWFILE"
 else
 	echo "skip: brew not installed or $BREWFILE missing"
-fi
-
-echo "------------------------------------"
-echo "- Installing PIP packages          -"
-echo "------------------------------------"
-if command -v pip3 >/dev/null 2>&1 && [ -f "$PIPFILE" ]; then
-	pip3 install --user --break-system-packages -r "$PIPFILE"
-else
-	echo "skip: pip3 not installed or $PIPFILE missing"
 fi
 
 echo "------------------------------------"
