@@ -41,7 +41,7 @@ chezmoi runs in [symlink mode](https://www.chezmoi.io/user-guide/frequently-aske
 | --- | --- |
 | `make bootstrap` | Fresh-machine setup: Homebrew + chezmoi + `chezmoi init --apply` + `make install`. Idempotent. |
 | `chezmoi apply` | Re-apply after adding a file under `home/` or changing a template. `chezmoi diff` previews it. |
-| `make install` | Installs rustup, then everything in `Backup/Brewfile` (taps, formulas, casks, mas, vscode), fisher plugins from `fish_plugins`, and tpm + plugins. |
+| `make install` | Installs everything in `Backup/Brewfile` (taps, formulas, casks, mas, vscode), rustup's default toolchain, fisher plugins from `fish_plugins`, and tpm + plugins. |
 | `make doctor` | Runs every health check: zsh syntax on each script, `chezmoi verify`, Brewfile parses, git working tree clean. |
 | `make update` | Upgrades brew/mas/fish/tmux packages and re-dumps `Backup/Brewfile` so it matches reality. |
 | `make backup` | Re-dumps `Backup/Brewfile` and refreshes the repo-owned keys of `Backup/claude-settings.json` from the live file. |

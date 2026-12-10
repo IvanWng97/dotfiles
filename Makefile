@@ -22,7 +22,7 @@ backup:  ## Re-dump package lists and repo-owned Claude settings into Backup/
 	@echo
 	@$(DOT_SCRIPTS)/backup.sh
 
-install:  ## Install all packages from Backup/ (rustup/brew/fish/tpm)
+install:  ## Install all packages from Backup/ (brew/rustup/fish/tpm)
 	@echo "~>> [[ Installing ]] <<~"
 	@echo
 	@$(DOT_SCRIPTS)/install.sh

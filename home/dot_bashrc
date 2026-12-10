@@ -1,2 +1,2 @@
 eval "$(fzf --bash)"
-. "$HOME/.cargo/env"
+export PATH="$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin:$PATH"

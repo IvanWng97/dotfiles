@@ -4,8 +4,8 @@ test -r ~/.config/fish/private.fish; and source ~/.config/fish/private.fish
 # general settings
 fish_config theme choose Dracula
 # Global, so the path is rebuilt from this file on every start instead of
-# accumulating in fish_variables; rustup's toolchain shadows brew's rust.
-fish_add_path -g ~/.cargo/bin /opt/homebrew/bin
+# accumulating in fish_variables; rustup's proxies (keg-only) shadow brew's rust.
+fish_add_path -g ~/.cargo/bin /opt/homebrew/opt/rustup/bin /opt/homebrew/bin
 set fish_cursor_insert line
 set fish_cursor_replace_one underscore
 # set fish_prompt_pwd_dir_length 0
