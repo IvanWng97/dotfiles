@@ -79,4 +79,3 @@ mas "Reeder", id: 1529448980
 mas "Tampermonkey", id: 6738342400
 mas "TestFlight", id: 899247664
 mas "Xcode", id: 497799835
-cargo "cargo-public-api"
