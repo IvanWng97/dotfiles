@@ -58,6 +58,8 @@ cask "keka"
 cask "movist-pro"
 # Converts and edits video, audio or image files
 cask "permute"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"
 # Music streaming service
 cask "spotify"
 # Quicklook extension for source files
