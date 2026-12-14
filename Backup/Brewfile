@@ -2,6 +2,8 @@
 brew "bat"
 # Manage your dotfiles across multiple diverse machines, securely
 brew "chezmoi"
+# Package acting as bridge between Node projects and their package managers
+brew "corepack"
 # Modern, maintained replacement for ls
 brew "eza"
 # Simple, fast and user-friendly alternative to find
@@ -40,12 +42,16 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 # Stand alone ad blocker
 cask "adguard"
+# Cloud storage service
+cask "baidunetdisk"
 # Anthropic's official Claude AI desktop app
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code@latest"
 # Native document editor
 cask "craft"
+# All-in-one toolbox for developers
+cask "devutils"
 # Voice and text chat software
 cask "discord"
 # Downloads videos from different websites
@@ -66,6 +72,8 @@ cask "spotify"
 cask "syntax-highlight"
 # Messaging app with a focus on speed and security
 cask "telegram"
+# File transfer application
+cask "transmit"
 # Free messaging and calling application
 cask "wechat"
 # Multiplayer code editor
