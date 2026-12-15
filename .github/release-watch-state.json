@@ -3,12 +3,12 @@
   "kitty": "v0.51.1",
   "helix": "25.07.1",
   "xplr": "v1.2.2",
-  "ghostty": "vt-1.0.2",
+  "ghostty": "vt-1.1.0",
   "zellij": "v0.46.1",
   "tealdeer": "v1.9.1",
   "alacritty": "v0.17.0",
   "starship": "v1.28.0",
   "fish": "4.9.3",
-  "lazygit": "v0.67.0",
-  "tmux": "3.8"
+  "lazygit": "v0.68.0",
+  "tmux": "3.8a"
 }
