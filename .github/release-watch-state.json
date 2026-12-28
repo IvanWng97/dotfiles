@@ -4,11 +4,11 @@
   "helix": "25.07.1",
   "xplr": "v1.2.2",
   "ghostty": "vt-1.1.0",
-  "zellij": "v0.46.1",
+  "zellij": "v0.46.2",
   "tealdeer": "v1.9.1",
   "alacritty": "v0.17.0",
   "starship": "v1.28.1",
   "fish": "4.10.0",
-  "lazygit": "v0.68.0",
+  "lazygit": "v0.69.0",
   "tmux": "3.8a"
 }
